@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Sistema de ventas de Soy sin gluten">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <img src="{{ url_for('static', filename='icons/soysingluten.jpg') }}" width="120" alt="Soy Sin Gluten">    <title>Soy sin gluten</title>
+</head>
+<body>
+<header class="header">
+    <div>
+        <h1>Soy sin gluten</h1>
+        <p>Registro de ventas</p>
+    </div>
+</header>
+
+<main class="container">
+    <section class="dashboard">
+        <div class="card"><span>Ventas de hoy</span><strong id="totalSales">$0</strong></div>
+        <div class="card"><span>Productos vendidos</span><strong id="totalUnits">0</strong></div>
+        <div class="card"><span>Operaciones</span><strong id="operations">0</strong></div>
+        <div class="card"><span>Más vendido</span><strong id="bestProduct">-</strong></div>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <h2>Registrar venta</h2>
+            <span>Tocá un producto para registrar una venta</span>
+        </div>
+        <div id="productsContainer" class="products-grid">
+            <div class="loading">Cargando productos...</div>
+        </div>
+    </section>
+
+    <section class="history-section">
+        <div class="section-title">
+            <h2>Últimas ventas</h2>
+            <span>Si se registró por error, podés eliminarla.</span>
+        </div>
+        <div id="salesContainer" class="sales-list">
+            <div class="loading">Cargando historial...</div>
+        </div>
+    </section>
+</main>
+
+<div id="notification" class="notification"></div>
+
+<script src="/static/js/app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/static/service-worker.js");
+    });
+}
+</script>
+</body>
+</html>
